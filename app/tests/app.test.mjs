@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, renderShell, hashContent } from '../src/app.mjs';
+import { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, renderShell, hashContent, demoBootstrap } from '../src/app.mjs';
 
 test('package exposes test, start, build, and lint scripts', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
@@ -85,4 +85,8 @@ test('saves updated entity draft and refreshes file state', async () => {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test('boots a demo workspace path without throwing', async () => {
+  await assert.doesNotReject(() => demoBootstrap());
 });

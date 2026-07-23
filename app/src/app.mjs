@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
-import { readFile, readdir, writeFile, rename, stat } from 'node:fs/promises';
+import { readFile, readdir, writeFile, rename, stat, mkdtemp, rm } from 'node:fs/promises';
 import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
 
 const ENTITY_TYPES = ['goal', 'project', 'task', 'milestone', 'note', 'metric', 'review'];
 const DEFAULT_WORKSPACE = join(process.cwd(), 'workspace');
@@ -119,6 +120,16 @@ function renderShell() {
 </html>`;
 }
 
+async function demoBootstrap() {
+  const dir = await mkdtemp(join(tmpdir(), 'pos-demo-'));
+  try {
+    await writeFile(join(dir, 'task.md'), '---\ntype: task\ntitle: Demo task\n---\nBody');
+    await scanWorkspace(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 let server;
 if (process.env.RUN_SERVER === '1') {
   const port = Number(process.env.PORT || 3000);
@@ -129,4 +140,4 @@ if (process.env.RUN_SERVER === '1') {
   server.listen(port, () => console.log(`Listening on http://localhost:${port}`));
 }
 
-export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, DEFAULT_WORKSPACE };
+export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, DEFAULT_WORKSPACE, demoBootstrap };
