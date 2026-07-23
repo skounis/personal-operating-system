@@ -1,0 +1,10 @@
+{
+  "execution_id": "TD-001",
+  "workflow_id": "technical-design",
+  "branch": "agent/technical-design/td-001",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "technical-designer",
+  "feedback_paths": []
+}
