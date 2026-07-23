@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
-import { readFile, readdir, writeFile, rename, stat, mkdtemp, rm } from 'node:fs/promises';
-import { join, basename } from 'node:path';
+import { readFile, readdir, writeFile, rename, stat, mkdtemp, rm, mkdir } from 'node:fs/promises';
+import { join, basename, extname, relative, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
@@ -90,8 +90,13 @@ function renderShell() {
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
     .metric { font-size: 28px; font-weight: 700; }
     .muted { color: var(--muted); }
+    .list { display: grid; gap: 8px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+    .chip { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 12px; }
+    textarea, input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); font: inherit; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 1100px) { .app { grid-template-columns: 240px 1fr; } .context { display: none; } }
-    @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { border-bottom: 1px solid var(--border); } }
+    @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { border-bottom: 1px solid var(--border); } .split { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -108,8 +113,8 @@ function renderShell() {
         <section class="card"><div class="muted">Stale</div><div class="metric">0</div></section>
         <section class="card"><div class="muted">Issues</div><div class="metric">0</div></section>
       </div>
-      <section class="card"><h2>Entity list</h2><p class="muted">Search, filter, and open entity detail views here.</p></section>
-      <section class="card"><h2>Detail / editor</h2><p class="muted">Structured forms save back to Markdown with conflict detection.</p></section>
+      <section class="card"><h2>Entity list</h2><div class="split"><input placeholder="Search entities" /><select><option>All types</option></select></div><div class="list"><div class="row"><span>Demo task</span><span class="chip">task</span></div></div></section>
+      <section class="card"><h2>Detail / editor</h2><div class="split"><input value="Demo task" /><select><option>active</option></select></div><textarea rows="5">Structured forms save back to Markdown with conflict detection.</textarea><button class="cta">Save Markdown</button></section>
     </main>
     <div class="context">
       <section class="card"><h2>Metadata</h2><p class="muted">file path, modified time, and sync state appear here.</p></section>
@@ -123,7 +128,9 @@ function renderShell() {
 async function demoBootstrap() {
   const dir = await mkdtemp(join(tmpdir(), 'pos-demo-'));
   try {
+    await mkdir(join(dir, 'notes'), { recursive: true });
     await writeFile(join(dir, 'task.md'), '---\ntype: task\ntitle: Demo task\n---\nBody');
+    await writeFile(join(dir, 'notes', 'project.md'), '---\ntype: project\ntitle: Demo project\nstatus: active\n---\nWork');
     await scanWorkspace(dir);
   } finally {
     await rm(dir, { recursive: true, force: true });

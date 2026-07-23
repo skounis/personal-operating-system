@@ -24,6 +24,7 @@ test('renders local-first dashboard shell', () => {
   const html = renderShell();
   assert.match(html, /Choose folder/);
   assert.match(html, /Overview dashboard/);
+  assert.match(html, /Save Markdown/);
   assert.match(html, /Issues/);
 });
 
