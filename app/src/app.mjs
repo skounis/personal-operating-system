@@ -1,11 +1,10 @@
 import { createServer } from 'node:http';
 import { readFile, readdir, writeFile, rename, stat, mkdtemp, rm, mkdir } from 'node:fs/promises';
-import { join, basename, extname, relative, dirname } from 'node:path';
+import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
 const ENTITY_TYPES = ['goal', 'project', 'task', 'milestone', 'note', 'metric', 'review'];
-const DEFAULT_WORKSPACE = join(process.cwd(), 'workspace');
 
 function hashContent(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -147,4 +146,4 @@ if (process.env.RUN_SERVER === '1') {
   server.listen(port, () => console.log(`Listening on http://localhost:${port}`));
 }
 
-export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, DEFAULT_WORKSPACE, demoBootstrap };
+export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, demoBootstrap };
