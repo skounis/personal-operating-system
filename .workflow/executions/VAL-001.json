@@ -1,0 +1,10 @@
+{
+  "execution_id": "VAL-001",
+  "workflow_id": "testing-validation",
+  "branch": "agent/testing-validation/val-001",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "validation-tester",
+  "feedback_paths": []
+}
