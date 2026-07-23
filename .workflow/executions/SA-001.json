@@ -2,9 +2,9 @@
   "execution_id": "SA-001",
   "workflow_id": "solution-architecture",
   "branch": "agent/solution-architecture/sa-001",
-  "status": "CHANGES_REQUESTED",
+  "status": "NEEDS_REVIEW",
   "iteration": 2,
-  "last_agent": "architecture-reviewer",
-  "next_agent": "solution-architect",
+  "last_agent": "solution-architect",
+  "next_agent": "architecture-reviewer",
   "feedback_paths": []
 }

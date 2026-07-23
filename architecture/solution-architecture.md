@@ -4,7 +4,7 @@
 
 This MVP is a local-first single-user application that treats a user-selected Markdown folder as the source of truth. The application parses entity files into an internal domain model, renders dashboards and views, allows edits in the UI, and writes changes back to the corresponding Markdown files. No backend service or hosted database is required.
 
-The simplest proportionate architecture is a local web application with a clear separation between UI, domain logic, and filesystem access. A lightweight desktop shell is preferred, but the application should also be deployable as a browser-based app opened locally.
+The simplest proportionate architecture is a local web application with a clear separation between UI, domain logic, and filesystem access. For the approved MVP, the implementation target is a lightweight desktop shell that exposes the local filesystem directly to the application runtime. The browser-based form factor remains an acceptable product option, but it is not the preferred architecture path for the initial release because reliable local file persistence in a browser is constrained by platform APIs and would require additional product/runtime decisions.
 
 ## Architectural Drivers
 
@@ -15,6 +15,7 @@ The simplest proportionate architecture is a local web application with a clear 
 - Safe editing with conflict detection
 - Graceful handling of malformed files
 - Modularity for future integrations without replacing the storage model
+- Simple deployment with no backend service
 
 ## System Context
 
@@ -23,7 +24,7 @@ flowchart LR
   User((Single User))
   FS[(Local Markdown Folder)]
   App[Local Personal Operating System]
-  OS[Desktop OS / Browser]
+  OS[Desktop OS]
 
   User --> OS --> App
   App <--> FS
@@ -134,13 +135,13 @@ sequenceDiagram
 
 ## Technology Direction
 
-The product should use a local UI stack that supports responsive interaction and simple local file access. A practical MVP direction is:
+The product should use a local UI stack that supports responsive interaction and simple local file access. The MVP direction is:
 
 - frontend: modern component-based web UI
-- runtime: local desktop shell or locally served browser app
+- runtime: lightweight desktop shell
 - data access: direct filesystem adapter in the local runtime
 
-This keeps the architecture simple and reversible while enabling a good desktop-like experience. The architecture does not require a separate backend process.
+This keeps the architecture simple and reversible while enabling a good desktop-like experience. The browser-based alternative remains a product-level option, but if pursued later it will need an explicit runtime/file-access decision because standard browser storage APIs do not provide the same direct, reliable folder persistence.
 
 ## Security and Privacy
 
@@ -163,9 +164,6 @@ This keeps the architecture simple and reversible while enabling a good desktop-
 Preferred MVP deployment:
 - a lightweight desktop application packaged for local execution
 
-Acceptable alternative:
-- a browser-based app launched locally and granted access to a folder or file selection mechanism supported by the runtime
-
 Operationally, the app is self-contained. No service scaling, background infrastructure, or hosted data operations are required.
 
 ## Architectural Decisions
@@ -186,6 +184,10 @@ Trade-off: saves may be blocked more often, but safety is prioritized.
 Rationale: one bad file should not break the whole workspace.
 Trade-off: UI and model must represent partial failure states explicitly.
 
+### ADR-005: Desktop-shell runtime is the initial MVP delivery target
+Rationale: it satisfies the approved preferred form factor and provides dependable local file access without introducing backend services or browser filesystem constraints.
+Trade-off: the browser-based alternative is deferred for the initial release and will need a separate runtime/file-access decision if prioritized later.
+
 ## Assumptions
 
 - Entity naming and frontmatter conventions will be defined later and can be configured.
@@ -197,7 +199,7 @@ Trade-off: UI and model must represent partial failure states explicitly.
 - Markdown round-tripping may be imperfect if users hand-edit files with unexpected formatting.
 - File watcher behavior differs across runtimes and operating systems.
 - Conflict handling UX is still undefined at the product level.
-- A browser-based local app may have more constrained filesystem access than a desktop shell.
+- The browser-based local app remains a valid product option, but not a committed architecture path for the MVP.
 
 ## Open Questions
 
