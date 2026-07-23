@@ -1,0 +1,10 @@
+{
+  "execution_id": "IMPL-002",
+  "workflow_id": "implementation",
+  "branch": "agent/implementation/impl-002",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "software-engineer",
+  "feedback_paths": []
+}
