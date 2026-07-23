@@ -58,12 +58,16 @@ Build an app that lets the user manage goals, projects, tasks, milestones, notes
 Captured the request as a local-first, Markdown-backed SPA with transparent file synchronization, optional Tauri packaging, AI-assisted capabilities, and a modular architecture for future integrations. Preserved the distinction between the core requirement (local Markdown files as source of truth) and the suggested implementation choices.
 
 ## Routing Recommendation
-- Earliest affected workflow:
-- Recommended next agent:
+- Earliest affected workflow: technical-design
+- Recommended next agent: technical-designer
 - Routing rationale:
+  1. The approved feedback does not require changing product scope or UX intent; it requires defining how the app's architecture, data model, storage synchronization, and AI/local-first constraints will be realized.
+  2. The issue can remain compliant with the approved product and UX baselines while the technical design determines the implementable structure for Markdown parsing, file sync, modularity, and optional Tauri packaging.
+  3. Technical design is the earliest stage that owns these implementation-shaping decisions before coding begins.
 - Downstream workflows likely affected:
+  - implementation
 
 ## Approval
-Status: AWAITING_HUMAN_REVIEW
-Curated meaning: NOT_APPROVED
+Status: APPROVED_PENDING_FINAL_CONFIRMATION
+Curated meaning: APPROVED
 Final outcome: NOT_CONFIRMED
