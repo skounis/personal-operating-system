@@ -2,9 +2,9 @@
   "execution_id": "TD-001",
   "workflow_id": "technical-design",
   "branch": "agent/technical-design/td-001",
-  "status": "NEEDS_REVIEW",
+  "status": "READY_FOR_PR",
   "iteration": 1,
-  "last_agent": "technical-designer",
-  "next_agent": "technical-design-reviewer",
+  "last_agent": "technical-design-reviewer",
+  "next_agent": null,
   "feedback_paths": []
 }
