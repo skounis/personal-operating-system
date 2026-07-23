@@ -1,0 +1,10 @@
+{
+  "execution_id": "PA-001",
+  "workflow_id": "product-analysis",
+  "branch": "agent/product-analysis/pa-001",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "product-analyst",
+  "feedback_paths": []
+}
