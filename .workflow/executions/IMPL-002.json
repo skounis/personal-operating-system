@@ -1,0 +1,12 @@
+{
+  "execution_id": "IMPL-002",
+  "workflow_id": "implementation",
+  "branch": "agent/implementation/impl-002",
+  "status": "READY_FOR_PR",
+  "iteration": 1,
+  "last_agent": "implementation-reviewer",
+  "next_agent": null,
+  "feedback_paths": [
+    ".workflow/feedback/FB-001/feedback.md"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "feedback_id": "FB-001",
+  "source_execution": null,
+  "status": "FINALIZED",
+  "iteration": 1,
+  "raw_path": ".workflow/feedback/FB-001/raw.md",
+  "feedback_path": ".workflow/feedback/FB-001/feedback.md",
+  "recommended_workflow": "implementation",
+  "recommended_agent": "software-engineer"
+}
