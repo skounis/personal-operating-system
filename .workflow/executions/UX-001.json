@@ -1,0 +1,10 @@
+{
+  "execution_id": "UX-001",
+  "workflow_id": "ux-design",
+  "branch": "agent/ux-design/ux-001",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "ux-designer",
+  "feedback_paths": []
+}
