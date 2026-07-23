@@ -2,9 +2,9 @@
   "execution_id": "VAL-001",
   "workflow_id": "testing-validation",
   "branch": "agent/testing-validation/val-001",
-  "status": "RUNNING",
+  "status": "NEEDS_REVIEW",
   "iteration": 1,
-  "last_agent": null,
-  "next_agent": "validation-tester",
+  "last_agent": "validation-tester",
+  "next_agent": "validation-reviewer",
   "feedback_paths": []
 }
