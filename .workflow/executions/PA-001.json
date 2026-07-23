@@ -2,9 +2,9 @@
   "execution_id": "PA-001",
   "workflow_id": "product-analysis",
   "branch": "agent/product-analysis/pa-001",
-  "status": "RUNNING",
+  "status": "NEEDS_REVIEW",
   "iteration": 1,
-  "last_agent": null,
-  "next_agent": "product-analyst",
+  "last_agent": "product-analyst",
+  "next_agent": "product-analysis-reviewer",
   "feedback_paths": []
 }
