@@ -1,0 +1,10 @@
+{
+  "execution_id": "SA-001",
+  "workflow_id": "solution-architecture",
+  "branch": "agent/solution-architecture/sa-001",
+  "status": "RUNNING",
+  "iteration": 1,
+  "last_agent": null,
+  "next_agent": "solution-architect",
+  "feedback_paths": []
+}
