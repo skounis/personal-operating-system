@@ -2,9 +2,9 @@
   "execution_id": "IMPL-001",
   "workflow_id": "implementation",
   "branch": "agent/implementation/impl-001",
-  "status": "RUNNING",
+  "status": "NEEDS_REVIEW",
   "iteration": 1,
-  "last_agent": null,
-  "next_agent": "software-engineer",
+  "last_agent": "software-engineer",
+  "next_agent": "implementation-reviewer",
   "feedback_paths": []
 }
