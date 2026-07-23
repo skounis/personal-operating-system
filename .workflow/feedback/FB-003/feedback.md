@@ -48,6 +48,11 @@
 - The user can begin the intended workspace workflow.
 
 ## Human Comments
+http://localhost:3000/ gives:
+
+Hmmm… can't reach this page
+localhost refused to connect.
+
 
 ## Feedback Analyst Response
 - Preserved the reported failures and separated them from the requested outcome.
