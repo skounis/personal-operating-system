@@ -1,8 +1,8 @@
 {
   "feedback_id": "FB-002",
   "source_execution": null,
-  "status": "AWAITING_HUMAN_INPUT",
-  "iteration": 0,
+  "status": "AWAITING_HUMAN_REVIEW",
+  "iteration": 1,
   "raw_path": ".workflow/feedback/FB-002/raw.md",
   "feedback_path": ".workflow/feedback/FB-002/feedback.md",
   "recommended_workflow": null,
