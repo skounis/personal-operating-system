@@ -2,9 +2,9 @@
   "execution_id": "UX-001",
   "workflow_id": "ux-design",
   "branch": "agent/ux-design/ux-001",
-  "status": "NEEDS_REVIEW",
+  "status": "READY_FOR_PR",
   "iteration": 1,
-  "last_agent": "ux-designer",
-  "next_agent": "ux-design-reviewer",
+  "last_agent": "ux-design-reviewer",
+  "next_agent": null,
   "feedback_paths": []
 }
