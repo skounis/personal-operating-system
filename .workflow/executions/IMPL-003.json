@@ -2,10 +2,10 @@
   "execution_id": "IMPL-003",
   "workflow_id": "implementation",
   "branch": "agent/implementation/impl-003",
-  "status": "NEEDS_REVIEW",
+  "status": "READY_FOR_PR",
   "iteration": 1,
-  "last_agent": "software-engineer",
-  "next_agent": "implementation-reviewer",
+  "last_agent": "implementation-reviewer",
+  "next_agent": null,
   "feedback_paths": [
     ".workflow/feedback/FB-002/feedback.md"
   ]
