@@ -1,18 +1,16 @@
 # Implementation Review
 
 ## Execution
-- Execution ID: IMPL-003
+- Execution ID: IMPL-006
 - Iteration: 1
 
 ## Overall assessment
-The implementation satisfies the available deterministic checks. The app exposes a local-first markdown workspace shell, parses/scans markdown entities, supports save conflict detection, and the repository documentation matches the implemented scripts and startup behavior. No blocking implementation defect was established from the accessible evidence. One feedback check about foreground/background startup could not be independently re-run with the restricted review shell, but the code and tests show the startup command is the foreground Node process described in README.
+The repository passes the available automated checks, and the browser/runtime evidence does not show the reported startup path working as intended. FB-003 remains unresolved because the real app startup check failed: the runtime harness attempted to launch the app, but the process exited immediately due to a missing `dev` script, so there was no reachable browser surface or startup URL evidence from the actual application command. This is a concrete implementation/runtime issue requiring correction.
 
 ## Files and areas inspected
 - app/package.json
 - app/README.md
-- app/src/app.mjs
-- app/tests/app.test.mjs
-- .workflow/feedback/FB-002/feedback.md
+- .workflow/feedback/FB-003/feedback.md
 - product/vision.md
 - product/requirements.md
 - architecture/solution-architecture.md
@@ -20,50 +18,48 @@ The implementation satisfies the available deterministic checks. The app exposes
 - design/technical-design.md
 - design/api-contract.md
 - design/implementation-plan.md
+- app/tests/*.test.mjs via test output
 
 ## Verification executed
-- npm test: PASS — 8/8 Node test subtests passed
+- npm test: PASS — 8/8 subtests passed
 - npm run build: PASS — `node --check src/app.mjs` exited 0
 - npm run lint: PASS — `node --check src/app.mjs` exited 0
-- read app/package.json: PASS — scripts confirm `start`, `test`, `build`, `lint`
-- read app/README.md: PASS — startup, usage, test, build, and lint instructions are documented
-- read app/src/app.mjs: PASS — startup server, markdown parsing/scanning, save conflict detection, and shell rendering inspected
-- read app/tests/app.test.mjs: PASS — deterministic acceptance checks for parsing, scan, save, shell, and demo bootstrap inspected
+- run_app_runtime_check /: FAIL — app process exited before ready; npm reported `Missing script: "dev"`
 
 ## Feedback acceptance verification
 
-### FB-002
+### FB-003
 Deterministic checks
-- Running `npm start` clearly reports successful startup and the local access URL: PASS — `app/src/app.mjs` logs `Listening on http://localhost:${port}` when `RUN_SERVER=1`; README documents `http://localhost:3000`
-- The application remains in the foreground, or else provides explicit documented stop instructions and clearly indicates background execution: PASS — `npm start` is `node src/app.mjs` (foreground Node process); README gives the startup command and no background launcher is present in scripts
-- The browser-facing UI presents the actual MVP experience rather than an implementation-status/technical diagnostic page: PASS — `renderShell()` returns a local-first workspace dashboard with overview, entity list, editor, and issues surfaces
-- A user can discover and use the workspace-opening flow from the UI: PASS — shell includes a visible `Choose folder` control and local-first workspace copy
-- The UI exposes the documented MVP surfaces: entity browsing, overview/dashboard, entity detail viewing/editing, save action, and issue visibility: PASS — shell contains overview cards, entity list, detail/editor, `Save Markdown`, and issues panel
-- Saved edits are persisted back to the corresponding Markdown files: PASS — `saveEntityDraft()` writes serialized markdown back to the original file and test coverage confirms persisted content/hash updates
-- The README and startup instructions match the verified application behavior: PASS — README states `npm start`, local URL, folder selection, and the same test/build/lint commands as package scripts
+- Running the startup command reports the active URL clearly in terminal output: FAIL — actual runtime startup check did not reach app startup; harness exited with `Missing script: "dev"`
+- The application serves a reachable response at the documented local URL: FAIL — no reachable response was obtained from the actual app runtime
+- The main interface is present in the browser-rendered page output: FAIL — runtime check never reached a renderable page
+- The startup and shutdown behavior is consistent with the documented behavior: FAIL — documented/actual runtime mismatch; startup harness failed before app readiness
+
+Reported runtime/human failures
+- `http://localhost:3000/` refused the connection: UNRESOLVED — the direct runtime check still did not produce a reachable app
 
 Human validation
-- The end-to-end user journey is usable and self-explanatory in practice: PENDING_HUMAN — not machine-verifiable
-- The UI/UX matches the approved product intent and feels like the intended MVP experience: PENDING_HUMAN — not machine-verifiable
-- Any visual or interaction details not covered by automated checks are acceptable to the human reviewer: PENDING_HUMAN — not machine-verifiable
+- The visible application matches the intended MVP workspace experience: PENDING_HUMAN — not machine-verifiable
+- The user can begin the intended workspace workflow: PENDING_HUMAN — not machine-verifiable
 
-Feedback result: PASS
+Feedback result: FAIL
 
 ## UX baseline verification
 - UX design reviewed: YES
-- Relevant browser-facing files inspected: app/src/app.mjs
-- Local-first folder selection experience before data load -> PASS — shell presents "Local-first workspace" and a "Choose folder" CTA before entity content
-- Overview dashboard / entity list / detail-edit / issues center -> PASS — shell includes all four surfaces in the browser-facing HTML
-- Responsive desktop and narrow-screen layout -> PASS — CSS grid and media queries collapse from three columns to two and then one column
-- Material visual/interaction implementation: PASS
-- UX baseline result: PASS
+- Relevant browser-facing files inspected: app/README.md; runtime evidence from run_app_runtime_check
+- Local-first folder selection experience before data load -> NOT VERIFIED -> actual runtime page was not reached
+- Overview dashboard / entity list / detail-edit / issues center -> NOT VERIFIED -> actual runtime page was not reached
+- Responsive desktop and narrow-screen layout -> NOT VERIFIED -> browser-rendered app was not reachable
+- Material visual/interaction implementation: FAIL
+- UX baseline result: FAIL
 
 ## Blocking findings
-- None established.
+- The real startup path is broken for the reviewer harness: `run_app_runtime_check` failed because the application exited immediately with `Missing script: "dev"`.
+- Because the runtime never became ready, the documented browser-reachable MVP workflow could not be verified.
 
 ## Non-blocking observations
-- The implementation is a lightweight local web app, not a Tauri desktop shell.
-- Human validation remains pending for the subjective end-to-end experience.
+- Static tests/build/lint are green.
+- README and package scripts describe a local server flow, but the exercised runtime path did not match it.
 
 ## Final decision
-APPROVED
+CHANGES_REQUESTED
