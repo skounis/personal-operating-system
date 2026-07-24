@@ -13,6 +13,7 @@
 ### Intended outcome
 - `npm start` should start the server by default.
 - The server should be accessible on port 3000 without requiring extra environment variables.
+- The current behavior of `RUN_SERVER=1 PORT=3000 npm start` starting the server and remaining stoppable with Ctrl+C should be preserved, but as the default behavior for plain `npm start`.
 
 ### Constraints
 - Preserve the current working server behavior when `RUN_SERVER=1 PORT=3000 npm start` is used.
@@ -44,7 +45,7 @@
 - Confirm that the remaining startup messaging is still clear and helpful.
 
 ## Human Comments
-the current behavor we got when we run "RUN_SERVER=1 PORT=3000 npm start" where the serveer starts and we can Ctrp+c to stop it. should be preserved. It just needs to become the default behavior when the user run "npm start" 
+the current behavor we got when we run "RUN_SERVER=1 PORT=3000 npm start" where the serveer starts and we can Ctrp+c to stop it. should be preserved. It just needs to become the default behavior when the user run "npm start"
 
 The example command where we can set the port should still be displayd so it explains to the user how to run the command and start the server using more configuration
 
@@ -53,11 +54,10 @@ The example command where we can set the port should still be displayd so it exp
 
 I didn't mean that. I meant that `npm start` should provide the behavior currently `RUN_SERVER=1 PORT=3000 npm start` give
 
-
 ## Feedback Analyst Response
-- Preserved the raw feedback’s intent that the current server-running behavior should remain, but become the default for plain `npm start`.
-- Kept the example configured command visible in the curated constraints and acceptance checks so the explanatory guidance is not lost.
-- Clarified the suggested solution as a possible implementation direction rather than a mandated technical decision.
+- Updated the intended outcome to reflect the clarification that the existing server-starting behavior should become the default for plain `npm start`.
+- Kept the configured command example in scope as documentation, not as a required default path.
+- Preserved the prior acceptance checks that verify default startup, accessibility, and Ctrl+C stoppability, since those match the clarified intent.
 
 ## Routing Recommendation
 - Earliest affected workflow: implementation
