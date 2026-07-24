@@ -15,44 +15,48 @@
 - The server should be accessible on port 3000 without requiring extra environment variables.
 
 ### Constraints
-- Preserve the current startup behavior/message only if it still accurately reflects the default behavior.
+- Preserve the current working server behavior when `RUN_SERVER=1 PORT=3000 npm start` is used.
+- Keep the example command for setting the port visible so users still know how to run with configuration.
 - The user wants the simplest possible invocation: `npm start`.
 
 ### Preferences
 - Prefer default server startup behavior over a message-only start.
+- Preserve the example configured startup command as documentation.
 
 ### Suggested solutions
-- Change the start script or app startup logic so the server runs without `RUN_SERVER=1`.
+- Change the start script or app startup logic so the server runs without `RUN_SERVER=1` by default, while still documenting the configurable command.
 
 ### Decisions requiring specialist judgment
 - Whether the existing `RUN_SERVER=1` gate should be removed, changed, or retained with a different default.
 - Whether any packaging or environment assumptions need to be updated alongside the script change.
+- How to preserve the explanatory startup message while making server startup the default behavior.
 
 ## Acceptance Checks
 
 ### Deterministic checks
 - Running `npm start` starts the server process.
 - The application is reachable on `http://localhost:3000` after `npm start` without setting `RUN_SERVER=1`.
-- The startup output remains consistent with the actual default behavior.
+- The startup output still includes guidance showing how to run the server with explicit configuration, including the port example.
+- The server remains stoppable with Ctrl+C during the default `npm start` flow.
 
 ### Human validation
 - Confirm that the default startup experience matches the intended user expectation.
+- Confirm that the remaining startup messaging is still clear and helpful.
 
 ## Human Comments
 the current behavor we got when we run "RUN_SERVER=1 PORT=3000 npm start" where the serveer starts and we can Ctrp+c to stop it. should be preserved. It just needs to become the default behavior when the user run "npm start" 
 
 The example command where we can set the port should still be displayd so it explains to the user how to run the command and start the server using more configuration
 
-
 ## Feedback Analyst Response
-- Preserved the original issue: `npm start` currently only displays a message unless `RUN_SERVER=1` is provided.
-- Separated the desired outcome from the suggested solution by stating the goal as default server startup and keeping the `RUN_SERVER=1` change as a suggestion, not a decision.
-- Added deterministic checks for the observable startup behavior and one human-validation item for the overall experience.
+- Preserved the raw feedback’s intent that the current server-running behavior should remain, but become the default for plain `npm start`.
+- Kept the example configured command visible in the curated constraints and acceptance checks so the explanatory guidance is not lost.
+- Clarified the suggested solution as a possible implementation direction rather than a mandated technical decision.
 
 ## Routing Recommendation
 - Earliest affected workflow: implementation
 - Recommended next agent: software-engineer
-- Routing rationale: The request appears to require changing the start command/runtime behavior while keeping the approved product intent unchanged. No upstream product, architecture, UX, or technical-design decision is necessarily implicated from the feedback alone.
+- Routing rationale: The request changes startup/runtime behavior and documentation output while keeping the approved intent and existing server mode intact. No upstream product, architecture, UX, or technical-design decision appears to need revision from the feedback alone.
 - Downstream workflows likely affected: runtime/startup scripts, local development startup, and any checks that verify server exposure.
 
 ## Approval
