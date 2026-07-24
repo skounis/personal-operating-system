@@ -6,5 +6,7 @@
   "iteration": 1,
   "last_agent": null,
   "next_agent": "software-engineer",
-  "feedback_paths": []
+  "feedback_paths": [
+    ".workflow/feedback/FB-003/feedback.md"
+  ]
 }
