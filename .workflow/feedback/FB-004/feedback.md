@@ -67,5 +67,5 @@ I didn't mean that. I meant that `npm start` should provide the behavior current
 
 ## Approval
 Status: AWAITING_HUMAN_REVIEW
-Curated meaning: NOT_APPROVED
+Curated meaning: APPROVED
 Final outcome: NOT_CONFIRMED
