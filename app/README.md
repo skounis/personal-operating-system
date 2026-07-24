@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-This prints a clear startup hint. To launch the browser-reachable local server:
+This starts the local server on port 3000 by default and prints startup guidance. To run with explicit configuration:
 
 ```bash
 RUN_SERVER=1 PORT=3000 npm start
