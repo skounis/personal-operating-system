@@ -19,17 +19,16 @@ npm install
 npm start
 ```
 
-The app starts a local HTTP server on `http://localhost:3000` by default.
-
-Optional environment variables:
-
-- `PORT` — change the listening port
-- `RUN_SERVER=1` — required for the bundled local server mode
-
-Example:
+This prints a clear startup hint. To launch the browser-reachable local server:
 
 ```bash
 RUN_SERVER=1 PORT=3000 npm start
+```
+
+Then open:
+
+```text
+http://localhost:3000
 ```
 
 ## Use the app

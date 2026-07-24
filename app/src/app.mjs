@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
 const ENTITY_TYPES = ['goal', 'project', 'task', 'milestone', 'note', 'metric', 'review'];
+const PORT = Number(process.env.PORT || 3000);
+const RUN_SERVER = process.env.RUN_SERVER === '1';
 
 function hashContent(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -23,15 +25,7 @@ function parseFrontmatter(markdown) {
 }
 
 function serializeEntity(entity) {
-  return [
-    '---',
-    `type: ${entity.type}`,
-    `title: ${entity.title}`,
-    ...(entity.status ? [`status: ${entity.status}`] : []),
-    '---',
-    '',
-    entity.content?.trimEnd() || ''
-  ].join('\n') + '\n';
+  return ['---', `type: ${entity.type}`, `title: ${entity.title}`, ...(entity.status ? [`status: ${entity.status}`] : []), '---', '', entity.content?.trimEnd() || ''].join('\n') + '\n';
 }
 
 async function readEntity(filePath) {
@@ -137,13 +131,19 @@ async function demoBootstrap() {
 }
 
 let server;
-if (process.env.RUN_SERVER === '1') {
-  const port = Number(process.env.PORT || 3000);
+if (RUN_SERVER) {
   server = createServer((req, res) => {
-    if (req.url === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(renderShell()); return; }
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Not found');
+    if (req.url === '/') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(renderShell());
+      return;
+    }
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
   });
-  server.listen(port, () => console.log(`Listening on http://localhost:${port}`));
+  server.listen(PORT, () => console.log(`Listening on http://localhost:${PORT}`));
+} else {
+  console.log(`Startup complete. Run RUN_SERVER=1 PORT=${PORT} npm start to expose http://localhost:${PORT}`);
 }
 
 export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, demoBootstrap };
