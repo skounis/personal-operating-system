@@ -144,6 +144,8 @@ if (process.env.RUN_SERVER === '1') {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Not found');
   });
   server.listen(port, () => console.log(`Listening on http://localhost:${port}`));
+} else {
+  console.log('Startup complete. Set RUN_SERVER=1 to expose http://localhost:3000');
 }
 
 export { parseFrontmatter, serializeEntity, readEntity, scanWorkspace, saveEntityDraft, hashContent, renderShell, demoBootstrap };
