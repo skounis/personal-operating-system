@@ -48,6 +48,12 @@ the current behavor we got when we run "RUN_SERVER=1 PORT=3000 npm start" where 
 
 The example command where we can set the port should still be displayd so it explains to the user how to run the command and start the server using more configuration
 
+
+>  Preserve the current working server behavior when `RUN_SERVER=1 PORT=3000 npm start` is used.
+
+I didn't mean that. I meant that `npm start` should provide the behavior currently `RUN_SERVER=1 PORT=3000 npm start` give
+
+
 ## Feedback Analyst Response
 - Preserved the raw feedback’s intent that the current server-running behavior should remain, but become the default for plain `npm start`.
 - Kept the example configured command visible in the curated constraints and acceptance checks so the explanatory guidance is not lost.
