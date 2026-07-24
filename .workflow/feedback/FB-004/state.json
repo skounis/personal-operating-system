@@ -1,0 +1,10 @@
+{
+  "feedback_id": "FB-004",
+  "source_execution": null,
+  "status": "STARTED",
+  "iteration": 0,
+  "raw_path": ".workflow/feedback/FB-004/raw.md",
+  "feedback_path": ".workflow/feedback/FB-004/feedback.md",
+  "recommended_workflow": null,
+  "recommended_agent": null
+}
