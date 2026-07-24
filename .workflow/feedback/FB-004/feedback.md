@@ -39,6 +39,10 @@
 - Confirm that the default startup experience matches the intended user expectation.
 
 ## Human Comments
+the current behavor we got when we run "RUN_SERVER=1 PORT=3000 npm start" where the serveer starts and we can Ctrp+c to stop it. should be preserved. It just needs to become the default behavior when the user run "npm start" 
+
+The example command where we can set the port should still be displayd so it explains to the user how to run the command and start the server using more configuration
+
 
 ## Feedback Analyst Response
 - Preserved the original issue: `npm start` currently only displays a message unless `RUN_SERVER=1` is provided.
