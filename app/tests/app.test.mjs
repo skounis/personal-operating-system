@@ -26,6 +26,7 @@ test('renders local-first dashboard shell', () => {
   assert.match(html, /Overview dashboard/);
   assert.match(html, /Save Markdown/);
   assert.match(html, /Issues/);
+  assert.match(html, /npm start/);
 });
 
 test('isolates malformed files and scans valid entities', async () => {
